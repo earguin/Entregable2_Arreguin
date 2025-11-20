@@ -129,14 +129,15 @@ function imprimirProductosEnHTML(productos) {
 function imprimirCarrito(carrito) {
   const contenedorCarrito = document.getElementById("cart-container");
   contenedorCarrito.innerHTML = "<h2>Carrito de Compras</h2>";
-
+  let total = 0;
   carrito.forEach((item, index) => {
+    total = total + parseFloat(item.precio)
     contenedorCarrito.innerHTML += `
-            <p>${index + 1}. ${item.producto} - $${item.precio}</p>
+            <p>${index + 1}. ${item.producto} - $${item.precio}</p>            
         `;
   });
 
-  contenedorCarrito.innerHTML += `<h3>Total: $</h3>`;
+  contenedorCarrito.innerHTML += `<h3>Total: $${total}</h3>`;
 }
 
 // Ejecución del programa
